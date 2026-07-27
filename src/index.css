@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Nuclear test: if this works, Tailwind config is wrong */
+html.dark footer {
+  background-color: #1e293b !important;
+}
+@layer base {
+  :root {
+    /* Light theme (default) */
+    --bg-primary: 255, 255, 255;
+    --bg-secondary: 249, 250, 251;
+    --bg-card: 255, 255, 255;
+    --bg-dark: 243, 244, 246;
+    --text-primary: 15, 23, 42;
+    --text-secondary: 71, 85, 105;
+    --text-muted: 148, 163, 184;
+    --border-color: 229, 231, 235;
+    --shadow-color: 0, 0, 0;
+  }
+
+  .dark {
+    --bg-primary: 15, 23, 42;
+    --bg-secondary: 30, 41, 59;
+    --bg-card: 30, 41, 59;
+    --bg-dark: 51, 65, 85;
+    --text-primary: 241, 245, 249;
+    --text-secondary: 203, 213, 225;
+    --text-muted: 148, 163, 184;
+    --border-color: 51, 65, 85;
+    --shadow-color: 0, 0, 0;
+  }
+}
+
+body {
+  background-color: rgb(var(--bg-primary));
+  color: rgb(var(--text-primary));
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
